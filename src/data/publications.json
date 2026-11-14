@@ -122,7 +122,8 @@
       "type": "conference",
       "image": "/media/ekfs2.jpg",
       "links": {
-        "pdf": "/pdf/ECC2019VariationEKFS2.pdf"
+        "pdf": "/pdf/ECC2019VariationEKFS2.pdf",
+        "github": "https://github.com/vkotaru/s2_vekf"
       }
     },
     {
