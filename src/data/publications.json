@@ -1,6 +1,59 @@
 {
   "publications": [
     {
+      "id": "geomech-arxiv-2026",
+      "title": "geomech: Symbolic Dynamics and Control on Configuration Manifolds",
+      "authors": [
+        "Prasanth Kotaru",
+        "Avinash Siravuru",
+        "Ayush Agrawal",
+        "Koushil Sreenath"
+      ],
+      "venue": "arXiv",
+      "year": 2026,
+      "type": "arxiv",
+      "image": "/media/geomechHumanoid.mp4",
+      "links": {
+        "pdf": "https://arxiv.org/pdf/2612.14156",
+        "arxiv": "https://arxiv.org/abs/2612.14156",
+        "github": "https://github.com/vkotaru/geomech"
+      }
+    },
+    {
+      "id": "udaan-joss-2026",
+      "title": "udaan: Models and controllers for quadrotors carrying cable-suspended payloads",
+      "authors": [
+        "Prasanth Kotaru"
+      ],
+      "venue": "Journal of Open Source Software (JOSS)",
+      "year": 2026,
+      "type": "journal",
+      "status": "Pre-review",
+      "image": "/media/udaanMultiQuad.mp4",
+      "links": {
+        "pdf": "https://github.com/openjournals/joss-papers/blob/joss.11754/joss.11754/10.21105.joss.11754.pdf",
+        "joss": "https://github.com/openjournals/joss-reviews/issues/11754",
+        "github": "https://github.com/vkotaru/udaan"
+      }
+    },
+    {
+      "id": "geomech-joss-2026",
+      "title": "geomech: Coordinate-free equations of motion on manifolds for robotics",
+      "authors": [
+        "Prasanth Kotaru"
+      ],
+      "venue": "Journal of Open Source Software (JOSS)",
+      "year": 2026,
+      "type": "journal",
+      "status": "Pre-review",
+      "image": "/media/geomechArm.mp4",
+      "links": {
+        "pdf": "https://github.com/openjournals/joss-papers/blob/joss.11740/joss.11740/10.21105.joss.11740.pdf",
+        "joss": "https://github.com/openjournals/joss-reviews/issues/11740",
+        "github": "https://github.com/vkotaru/geomech"
+      }
+    },
+    {
       "id": "phd-dissertation-2022",
       "title": "Dynamics and Control for Collaborative Aerial Manipulation",
       "authors": [
