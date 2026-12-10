@@ -11,12 +11,14 @@ type Publication = {
   venue: string
   year: number
   type: 'journal' | 'conference' | 'arxiv' | 'dissertation'
+  status?: string
   image: string
   links: {
     pdf?: string
     arxiv?: string
     video?: string
     github?: string
+    joss?: string
   }
 }
 
@@ -32,6 +34,7 @@ export default function Publications()
     const matchesType = filter === 'all' || pub.type === filter
     const matchesSearch = searchTerm === '' ||
       pub.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      pub.venue.toLowerCase().includes(searchTerm.toLowerCase()) ||
       pub.authors.some(author => author.toLowerCase().includes(searchTerm.toLowerCase()))
     return matchesType && matchesSearch
   })
@@ -130,10 +133,15 @@ export default function Publications()
 
                   {/* Content */}
                   <div className="flex-grow">
-                    <div className="flex items-start gap-3 mb-2">
+                    <div className="flex flex-wrap items-center gap-2 mb-2">
                       <span className={`px-2 py-1 rounded text-xs font-semibold ${getTypeColor(pub.type)}`}>
                         {getTypeLabel(pub.type)}
                       </span>
+                      {pub.status && (
+                        <span className="px-2 py-1 rounded text-xs font-semibold bg-amber-50 text-amber-800 ring-1 ring-inset ring-amber-300 dark:bg-amber-950/60 dark:text-amber-300 dark:ring-amber-700">
+                          {pub.status}
+                        </span>
+                      )}
                       <span className="text-sm text-gray-600 dark:text-gray-400">{pub.year}</span>
                     </div>
 
@@ -192,6 +200,16 @@ export default function Publications()
                           className="inline-flex items-center gap-1 text-sm text-primary hover:underline"
                         >
                           💻 Code
+                        </a>
+                      )}
+                      {pub.links.joss && (
+                        <a
+                          href={pub.links.joss}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-sm text-primary hover:underline"
+                        >
+                          📋 {pub.status === 'Pre-review' ? 'JOSS Pre-review' : 'JOSS Review'}
                         </a>
                       )}
                     </div>
