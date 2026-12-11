@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/lib.test.mjs tests/content.test.mjs",
+    "test:export": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/export.test.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
