@@ -27,14 +27,23 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "npm"
 
       - name: Install dependencies
         run: npm ci
 
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Run unit and content tests
+        run: npm test
+
       - name: Build with Next.js
         run: npm run build
+
+      - name: Verify exported site
+        run: npm run test:export
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
@@ -52,3 +61,19 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify live site
+        run: |
+          URL="${{ steps.deployment.outputs.page_url }}"
+          URL="${URL:-https://vkotaru.github.io/}"
+          for attempt in 1 2 3 4 5 6; do
+            BODY="$(curl -fsSL --max-time 15 "${URL}?smoke=$(date +%s)" || true)"
+            if printf '%s' "$BODY" | grep -q '<title>Prasanth Kotaru | Motion Control Engineer</title>' && ! printf '%s' "$BODY" | grep -q 'name="generator" content="Jekyll'; then
+              echo "Live site verified on attempt ${attempt}: ${URL}"
+              exit 0
+            fi
+            echo "Attempt ${attempt} did not match expected Next.js output; retrying in 5s..."
+            sleep 5
+          done
+          echo "::error::Live site verification failed for ${URL} (missing expected title or serving Jekyll fallback)"
+          exit 1
